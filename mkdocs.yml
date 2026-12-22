@@ -6,6 +6,7 @@ nav:
   - Overview: index.md
   - Running the stack: running.md
   - Dashboards: dashboards.md
+  - Alert rules: alerts.md
 theme:
   name: material
   features:

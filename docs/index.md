@@ -40,5 +40,5 @@ what every dashboard filters on. The contract is described in the
 | `docker-compose.yaml` | Whole system plus the LGTM stack on one bridge network (original, pre-OTLP digests) |
 | `docker-compose.otlp.yaml` | Overlay for the OTLP/gRPC contract; uses the `1.0.0` release images |
 | `alloy/config.otlp.alloy` | OTLP receivers, batch processor, exporters to Mimir/Loki/Tempo, Pyroscope receiver |
-| `grafana/provisioning/` | Datasources (`mimir`, `loki`, `tempo`, `pyroscope`) and the ten dashboards |
+| `grafana/provisioning/` | Datasources (`mimir`, `loki`, `tempo`, `pyroscope`), the ten dashboards and the alert rules (`alerting/`, see [Alert rules](alerts.md)) |
 | `mimir/`, `loki/`, `tempo/`, `pyroscope/` | Single-binary configurations for local use |

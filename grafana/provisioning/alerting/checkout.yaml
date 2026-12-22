@@ -1,0 +1,58 @@
+# Alert rules of checkout-service, provisioned from Git (INFRA-PLAN OB-4: dashboards and alert rules in Git).
+# The metric is a counter that checkout-service sets to 0 at start for every `result`, so the first unresolved charge is an increase.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: checkout
+    folder: platform-demo
+    interval: 1m
+    rules:
+      - uid: checkout-unresolved-charge
+        title: Checkout - unresolved charge, money may be held
+        # A: increase of the counter in the last hour (summed over the replicas), B: the value, C: fires when it is above 0.
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 3600, to: 0 }
+            datasourceUid: mimir
+            model:
+              refId: A
+              datasource: { type: prometheus, uid: mimir }
+              expr: sum(increase(checkout_unclear_charges_total{result="unresolved"}[1h]))
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              settings: { mode: dropNN }
+              datasource: { type: __expr__, uid: __expr__ }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [0] }
+              datasource: { type: __expr__, uid: __expr__ }
+        # Fire at once: every case is a customer whose money may be held. No data means the counter does not exist yet (checkout is not
+        # running): not an alert of this rule. A failing query is: the rule cannot say that nothing is held.
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+          service: checkout-service
+        annotations:
+          summary: A charge stayed unclear and could not be voided in the last hour
+          description: >-
+            checkout_unclear_charges_total{result="unresolved"} went up by {{ printf "%.0f" $values.B.Value }} in the last hour. The
+            order stays PENDING and money may be held under its key. Follow up by hand: find CHARGE UNRESOLVED order=<id> in the
+            checkout-service log, and once payment-service works again call PaymentService/VoidCharge with the order id as the key.
+          runbook_url: https://github.com/platform-boutique/app-checkout-service/blob/main/docs/operations.md#runbook
