@@ -16,6 +16,17 @@ services:
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning
       - grafana_data:/var/lib/grafana
+    # The dashboards open on Environment prod, for the Grafana on AWS. Here Grafana provisions a copy that opens on local
+    # (grafana/provisioning/dashboards/dashboards.yaml), so restart it after editing a dashboard.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /tmp/dashboards
+        for f in /etc/grafana/provisioning/dashboards/*.json; do
+          sed 's/"text": "prod", "value": "prod" }/"text": "local", "value": "local" }/' "$$f" > "/tmp/dashboards/$${f##*/}"
+        done
+        exec /run.sh
     depends_on:
       - mimir
       - loki

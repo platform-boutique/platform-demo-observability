@@ -5,4 +5,4 @@ providers:
     folder: platform-demo
     type: file
     options:
-      path: /etc/grafana/provisioning/dashboards
+      path: /tmp/dashboards # written when Grafana starts, see docker-compose.yaml

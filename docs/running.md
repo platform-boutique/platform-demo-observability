@@ -16,6 +16,9 @@ docker compose ps
 | Alloy UI | <http://localhost:12345> |
 | OTLP/gRPC | `localhost:4317` |
 
+Dashboards open with the variable `Environment` on `local`. Grafana provisions a copy of them when it starts, so after editing a dashboard
+file run `docker compose restart grafana`.
+
 !!! tip "Trying local code"
     Build an image under the release tag and compose uses it:
     `docker build -t mladenovskistefan/<service>:1.0.0 ../<service>`.

@@ -1,11 +1,13 @@
 # Dashboards
 
 One dashboard per service, provisioned from `grafana/provisioning/dashboards/`. Each carries the tag of its service, which
-is how the portal finds it (`grafana/dashboard-selector: tags @> '<tag>'`).
+is how the portal finds it (`grafana/dashboard-selector: tags @> '<tag>'`). A new dashboard also needs a line in
+`grafana/kustomization.yaml`, or the Grafana on the EKS cluster does not get it.
 
 !!! note "Links"
-    The links point at `https://grafana.platform-demo.click`. Grafana is not deployed on the EKS cluster at the moment, so they do not
-    resolve until it is; in the docker compose stack the same dashboards are at <http://localhost:3000>.
+    The links point at `https://grafana.platform-demo.click`, the Grafana on the EKS cluster (sign-in through GitHub), which answers while the
+    cluster is up. The variable `Environment` at the top of a dashboard chooses `prod` or `stage`; dev sends no telemetry. In the docker compose
+    stack the same dashboards are at <http://localhost:3000> and open on `local`.
 
 | Dashboard | uid | Link |
 |---|---|---|

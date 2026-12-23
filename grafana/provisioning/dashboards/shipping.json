@@ -2,6 +2,22 @@
   "__inputs": [],
   "__requires": [],
   "annotations": { "list": [] },
+  "templating": {
+    "list": [
+      {
+        "name": "env",
+        "label": "Environment",
+        "type": "custom",
+        "query": "prod,stage,local",
+        "current": { "text": "prod", "value": "prod" },
+        "options": [
+          { "text": "prod", "value": "prod", "selected": true },
+          { "text": "stage", "value": "stage", "selected": false },
+          { "text": "local", "value": "local", "selected": false }
+        ]
+      }
+    ]
+  },
   "description": "Shipping Service — Metrics, Logs, Traces, Profiles (holistic observability)",
   "editable": true,
   "fiscalYearStartMonth": 0,
@@ -21,7 +37,7 @@
       "id": 50,
       "title": "Total Request Rate",
       "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -49,7 +65,7 @@
       "id": 51,
       "title": "Error Rate",
       "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -79,7 +95,7 @@
       "id": 52,
       "title": "p99 Latency",
       "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -107,7 +123,7 @@
       "id": 53,
       "title": "Active gRPC Streams",
       "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -134,7 +150,7 @@
       "id": 2,
       "title": "Request Rate by Method (req/s)",
       "gridPos": { "h": 8, "w": 8, "x": 0, "y": 5 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -157,7 +173,7 @@
       "id": 3,
       "title": "Error Rate by Method (%)",
       "gridPos": { "h": 8, "w": 8, "x": 8, "y": 5 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -181,7 +197,7 @@
       "id": 4,
       "title": "Latency p50 / p95 / p99",
       "gridPos": { "h": 8, "w": 8, "x": 16, "y": 5 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -214,7 +230,7 @@
       "id": 5,
       "title": "Latency by Method (p95)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -237,7 +253,7 @@
       "id": 6,
       "title": "gRPC Status Codes",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -267,7 +283,7 @@
       "id": 8,
       "title": "Messages Received (msg/s)",
       "gridPos": { "h": 7, "w": 12, "x": 0, "y": 22 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -290,7 +306,7 @@
       "id": 9,
       "title": "Messages Sent (msg/s)",
       "gridPos": { "h": 7, "w": 12, "x": 12, "y": 22 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -320,7 +336,7 @@
       "id": 61,
       "title": "Goroutines",
       "gridPos": { "h": 7, "w": 8, "x": 0, "y": 30 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "fixed", "fixedColor": "purple" },
@@ -342,7 +358,7 @@
       "id": 62,
       "title": "Memory Usage",
       "gridPos": { "h": 7, "w": 8, "x": 8, "y": 30 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -370,7 +386,7 @@
       "id": 63,
       "title": "GC Pause Duration",
       "gridPos": { "h": 7, "w": 4, "x": 16, "y": 30 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -403,7 +419,7 @@
       "id": 64,
       "title": "GC Rate / Threads",
       "gridPos": { "h": 7, "w": 4, "x": 20, "y": 30 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -438,7 +454,7 @@
       "id": 11,
       "title": "Live Logs — shipping-service",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 38 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "options": {
         "dedupStrategy": "none",
         "enableLogDetails": true,
@@ -461,7 +477,7 @@
       "id": 12,
       "title": "Log Volume by Level",
       "gridPos": { "h": 6, "w": 24, "x": 0, "y": 48 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
@@ -494,10 +510,10 @@
       "id": 21,
       "title": "Recent Traces — shipping-service",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 55 },
-      "datasource": { "type": "tempo", "uid": "tempo" },
+      "datasource": { "type": "tempo", "uid": "${env}-tempo" },
       "targets": [
         {
-          "datasource": { "type": "tempo", "uid": "tempo" },
+          "datasource": { "type": "tempo", "uid": "${env}-tempo" },
           "query": "{resource.service.name = \"shipping-service\"}",
           "queryType": "traceql",
           "limit": 20,
@@ -518,10 +534,10 @@
       "id": 31,
       "title": "CPU Flame Graph — shipping-service",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 66 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
       "targets": [
         {
-          "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
+          "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
           "groupBy": [],
           "labelSelector": "{service_name=\"shipping-service\"}",
           "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds",
@@ -535,10 +551,10 @@
       "id": 32,
       "title": "Memory (alloc_objects) Flame Graph",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 78 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
       "targets": [
         {
-          "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
+          "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
           "groupBy": [],
           "labelSelector": "{service_name=\"shipping-service\"}",
           "profileTypeId": "memory:alloc_objects:count:space:bytes",

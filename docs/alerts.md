@@ -1,7 +1,7 @@
 # Alert rules
 
 Alert rules are Grafana-managed rules, provisioned from `grafana/provisioning/alerting/` (one file per service), next to the dashboards.
-They read the data source `mimir`.
+They read the data source `local-mimir`; the cluster does not load them yet.
 
 | Rule | uid | Fires when | Runbook |
 |---|---|---|---|
@@ -16,9 +16,9 @@ query is.
 
 - **Where the alert goes.** No contact point or notification policy is provisioned, so a firing rule shows in Grafana and goes to Grafana's
   default contact point (e-mail to nobody). Slack or a paging app is on the wishlist (INFRA-PLAN section 14).
-- **The cluster.** Grafana is not deployed on the EKS cluster yet. There the rule must be loaded by the one Grafana, once per stack that
-  runs checkout (stage and prod; dev sends no telemetry): the rule file names the data source `mimir`, so the data sources of the two stacks
-  need either that uid in a Grafana of their own or one copy of the rule per stack (INFRA-PLAN P5-04).
+- **The cluster.** The Grafana on the EKS cluster gets the dashboards but no alert rules: nobody would receive them. The rule file is written
+  for the compose stack (data source `local-mimir`); the cluster needs one copy of the rule per stack that runs checkout, each with its own uid,
+  reading `prod-mimir` and `stage-mimir` (dev sends no telemetry; INFRA-PLAN P5-04).
 
 ## Testing it locally
 
