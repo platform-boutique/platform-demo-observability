@@ -3,7 +3,7 @@
 <div class="pd-hero" markdown>
 <span class="pd-kicker">platform · observability</span>
 
-The Grafana LGTM stack as a docker compose project, the Alloy pipeline, the provisioned datasources and the ten service dashboards. The Kubernetes version of the same stack is the set of charts in <code>platform-demo-helm/monitoring</code>; it is not deployed on the EKS cluster at the moment, so this compose project is the way to run it.
+The Grafana LGTM stack as a docker compose project, the Alloy pipeline, the provisioned datasources and the ten service dashboards. On the EKS cluster the stack comes from the charts of <code>platform-demo-helm</code> (<code>observability</code>, <code>node-collector</code>, <code>grafana</code>), and Grafana there shows the same dashboards; this compose project runs it all on one machine.
 </div>
 
 <div class="pd-facts" markdown>
@@ -40,5 +40,6 @@ what every dashboard filters on. The contract is described in the
 | `docker-compose.yaml` | Whole system plus the LGTM stack on one bridge network (original, pre-OTLP digests) |
 | `docker-compose.otlp.yaml` | Overlay for the OTLP/gRPC contract; uses the `1.0.0` release images |
 | `alloy/config.otlp.alloy` | OTLP receivers, batch processor, exporters to Mimir/Loki/Tempo, Pyroscope receiver |
-| `grafana/provisioning/` | Datasources (`mimir`, `loki`, `tempo`, `pyroscope`), the ten dashboards and the alert rules (`alerting/`, see [Alert rules](alerts.md)) |
+| `grafana/provisioning/` | Datasources (`local-mimir`, `local-loki`, `local-tempo`, `local-pyroscope`), the ten dashboards and the alert rules (`alerting/`, see [Alert rules](alerts.md)) |
+| `grafana/kustomization.yaml` | Builds the dashboards into the ConfigMap that the Grafana on the EKS cluster reads |
 | `mimir/`, `loki/`, `tempo/`, `pyroscope/` | Single-binary configurations for local use |
