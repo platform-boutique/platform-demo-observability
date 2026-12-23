@@ -2,6 +2,22 @@
   "__inputs": [],
   "__requires": [],
   "annotations": { "list": [] },
+  "templating": {
+    "list": [
+      {
+        "name": "env",
+        "label": "Environment",
+        "type": "custom",
+        "query": "prod,stage,local",
+        "current": { "text": "prod", "value": "prod" },
+        "options": [
+          { "text": "prod", "value": "prod", "selected": true },
+          { "text": "stage", "value": "stage", "selected": false },
+          { "text": "local", "value": "local", "selected": false }
+        ]
+      }
+    ]
+  },
   "description": "Frontend Service — HTTP Metrics, Logs, Traces, Profiles (Go / Prometheus + Pyroscope)",
   "editable": true,
   "fiscalYearStartMonth": 0,
@@ -21,7 +37,7 @@
       "id": 50,
       "title": "Total Request Rate",
       "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -38,7 +54,7 @@
       "id": 51,
       "title": "Error Rate (4xx + 5xx)",
       "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -55,7 +71,7 @@
       "id": 52,
       "title": "p99 Latency",
       "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -72,7 +88,7 @@
       "id": 53,
       "title": "Requests In Flight",
       "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -96,7 +112,7 @@
       "id": 107,
       "title": "Request Rate by Route (req/s)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "reqps" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [{ "expr": "sum(rate(http_requests_total{job=\"frontend\"}[1m])) by (route)", "legendFormat": "{{route}}", "refId": "A" }]
@@ -106,7 +122,7 @@
       "id": 108,
       "title": "Latency p50 / p95 / p99",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "s" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [
@@ -127,7 +143,7 @@
       "id": 110,
       "title": "Request Rate by Status Code",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 15 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 15, "stacking": { "mode": "normal" } }, "unit": "reqps" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [{ "expr": "sum(rate(http_requests_total{job=\"frontend\"}[1m])) by (status_code)", "legendFormat": "{{status_code}}", "refId": "A" }]
@@ -137,7 +153,7 @@
       "id": 111,
       "title": "Error Rate Over Time (%)",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 15 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "red" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "percent", "min": 0, "max": 100 }, "overrides": [] },
       "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
       "targets": [{ "expr": "100 * sum(rate(http_requests_total{job=\"frontend\", status_code=~\"4..|5..\"}[1m])) / sum(rate(http_requests_total{job=\"frontend\"}[1m]))", "legendFormat": "error %", "refId": "A" }]
@@ -147,7 +163,7 @@
       "id": 112,
       "title": "Latency p99 by Route",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 23 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "s" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [{ "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{job=\"frontend\"}[1m])) by (le, route))", "legendFormat": "{{route}}", "refId": "A" }]
@@ -157,7 +173,7 @@
       "id": 113,
       "title": "Requests In Flight Over Time",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 23 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "short" }, "overrides": [] },
       "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
       "targets": [{ "expr": "http_requests_in_flight{job=\"frontend\"}", "legendFormat": "in flight", "refId": "A" }]
@@ -174,7 +190,7 @@
       "id": 11,
       "title": "Live Logs — frontend",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 32 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "options": { "dedupStrategy": "none", "enableLogDetails": true, "prettifyLogMessage": true, "showTime": true, "showLabels": false, "sortOrder": "Descending", "wrapLogMessage": false },
       "targets": [{ "expr": "{service_name=\"frontend\"}", "legendFormat": "", "refId": "A" }]
     },
@@ -183,7 +199,7 @@
       "id": 12,
       "title": "Log Volume by Level",
       "gridPos": { "h": 6, "w": 24, "x": 0, "y": 42 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "fieldConfig": {
         "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 20, "stacking": { "mode": "normal" } }, "unit": "short" },
         "overrides": [
@@ -206,8 +222,8 @@
       "id": 21,
       "title": "Recent Traces — frontend",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 49 },
-      "datasource": { "type": "tempo", "uid": "tempo" },
-      "targets": [{ "datasource": { "type": "tempo", "uid": "tempo" }, "query": "{resource.service.name = \"frontend\"}", "queryType": "traceql", "limit": 20, "refId": "A", "tableType": "traces" }]
+      "datasource": { "type": "tempo", "uid": "${env}-tempo" },
+      "targets": [{ "datasource": { "type": "tempo", "uid": "${env}-tempo" }, "query": "{resource.service.name = \"frontend\"}", "queryType": "traceql", "limit": 20, "refId": "A", "tableType": "traces" }]
     },
     {
       "type": "row",
@@ -221,16 +237,16 @@
       "id": 31,
       "title": "CPU Flame Graph — frontend",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 60 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
-      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"frontend\"}", "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds", "queryType": "profile", "refId": "A" }]
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
+      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"frontend\"}", "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds", "queryType": "profile", "refId": "A" }]
     },
     {
       "type": "flamegraph",
       "id": 32,
       "title": "Heap Allocation Flame Graph — frontend",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 72 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
-      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"frontend\"}", "profileTypeId": "inuse_space:inuse_space:bytes:space:bytes", "queryType": "profile", "refId": "A" }]
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
+      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"frontend\"}", "profileTypeId": "inuse_space:inuse_space:bytes:space:bytes", "queryType": "profile", "refId": "A" }]
     }
   ],
   "refresh": "10s",

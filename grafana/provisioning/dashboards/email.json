@@ -2,6 +2,22 @@
   "__inputs": [],
   "__requires": [],
   "annotations": { "list": [] },
+  "templating": {
+    "list": [
+      {
+        "name": "env",
+        "label": "Environment",
+        "type": "custom",
+        "query": "prod,stage,local",
+        "current": { "text": "prod", "value": "prod" },
+        "options": [
+          { "text": "prod", "value": "prod", "selected": true },
+          { "text": "stage", "value": "stage", "selected": false },
+          { "text": "local", "value": "local", "selected": false }
+        ]
+      }
+    ]
+  },
   "description": "Email Service — Metrics, Logs, Traces, Profiles (Python / OpenTelemetry + Pyroscope)",
   "editable": true,
   "fiscalYearStartMonth": 0,
@@ -21,7 +37,7 @@
       "id": 50,
       "title": "Total Request Rate",
       "gridPos": { "h": 4, "w": 8, "x": 0, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -38,7 +54,7 @@
       "id": 51,
       "title": "Error Rate",
       "gridPos": { "h": 4, "w": 8, "x": 8, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -55,7 +71,7 @@
       "id": 52,
       "title": "p99 Latency (SendOrderConfirmation)",
       "gridPos": { "h": 4, "w": 8, "x": 16, "y": 1 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "thresholds" },
@@ -79,7 +95,7 @@
       "id": 101,
       "title": "SendOrderConfirmation — Total Calls",
       "gridPos": { "h": 4, "w": 8, "x": 0, "y": 6 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
       "targets": [{ "expr": "sum(rpc_server_duration_seconds_count{job=\"email-service\", rpc_method=\"SendOrderConfirmation\"})", "refId": "A" }]
@@ -89,7 +105,7 @@
       "id": 102,
       "title": "SendOrderConfirmation — Rate (req/s)",
       "gridPos": { "h": 4, "w": 8, "x": 8, "y": 6 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] }, "unit": "reqps" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
       "targets": [{ "expr": "sum(rate(rpc_server_duration_seconds_count{job=\"email-service\", rpc_method=\"SendOrderConfirmation\"}[1m]))", "refId": "A" }]
@@ -99,7 +115,7 @@
       "id": 103,
       "title": "SendOrderConfirmation — Active Requests",
       "gridPos": { "h": 4, "w": 8, "x": 16, "y": 6 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 10 }, { "color": "red", "value": 50 }] }, "unit": "short" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" },
       "targets": [{ "expr": "sum(rpc_server_active_requests{job=\"email-service\", rpc_method=\"SendOrderConfirmation\"})", "refId": "A" }]
@@ -109,7 +125,7 @@
       "id": 107,
       "title": "Request Rate (req/s)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 10 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "reqps" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [{ "expr": "sum(rate(rpc_server_duration_seconds_count{job=\"email-service\"}[1m])) by (rpc_method)", "legendFormat": "{{rpc_method}}", "refId": "A" }]
@@ -119,7 +135,7 @@
       "id": 108,
       "title": "Latency p50 / p95 / p99",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 10 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "s" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [
@@ -133,7 +149,7 @@
       "id": 110,
       "title": "gRPC Status Codes",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 18 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 15, "stacking": { "mode": "normal" } }, "unit": "reqps" }, "overrides": [] },
       "options": { "tooltip": { "mode": "multi" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["mean", "max"] } },
       "targets": [{ "expr": "sum(rate(rpc_server_duration_seconds_count{job=\"email-service\"}[1m])) by (rpc_grpc_status_code) > 0", "legendFormat": "code={{rpc_grpc_status_code}}", "refId": "A" }]
@@ -143,7 +159,7 @@
       "id": 111,
       "title": "Error Rate Over Time (%)",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 18 },
-      "datasource": { "type": "prometheus", "uid": "mimir" },
+      "datasource": { "type": "prometheus", "uid": "${env}-mimir" },
       "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "red" }, "custom": { "lineWidth": 2, "fillOpacity": 10 }, "unit": "percent", "min": 0, "max": 100 }, "overrides": [] },
       "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
       "targets": [{ "expr": "100 * sum(rate(rpc_server_duration_seconds_count{job=\"email-service\", rpc_grpc_status_code!=\"0\"}[1m])) / sum(rate(rpc_server_duration_seconds_count{job=\"email-service\"}[1m]))", "legendFormat": "error %", "refId": "A" }]
@@ -160,7 +176,7 @@
       "id": 11,
       "title": "Live Logs — email-service",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 27 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "options": { "dedupStrategy": "none", "enableLogDetails": true, "prettifyLogMessage": true, "showTime": true, "showLabels": false, "sortOrder": "Descending", "wrapLogMessage": false },
       "targets": [{ "expr": "{service_name=\"email-service\"}", "legendFormat": "", "refId": "A" }]
     },
@@ -169,7 +185,7 @@
       "id": 12,
       "title": "Log Volume by Level",
       "gridPos": { "h": 6, "w": 24, "x": 0, "y": 37 },
-      "datasource": { "type": "loki", "uid": "loki" },
+      "datasource": { "type": "loki", "uid": "${env}-loki" },
       "fieldConfig": {
         "defaults": { "color": { "mode": "palette-classic" }, "custom": { "lineWidth": 2, "fillOpacity": 20, "stacking": { "mode": "normal" } }, "unit": "short" },
         "overrides": [
@@ -192,8 +208,8 @@
       "id": 21,
       "title": "Recent Traces — email-service",
       "gridPos": { "h": 10, "w": 24, "x": 0, "y": 44 },
-      "datasource": { "type": "tempo", "uid": "tempo" },
-      "targets": [{ "datasource": { "type": "tempo", "uid": "tempo" }, "query": "{resource.service.name = \"email-service\"}", "queryType": "traceql", "limit": 20, "refId": "A", "tableType": "traces" }]
+      "datasource": { "type": "tempo", "uid": "${env}-tempo" },
+      "targets": [{ "datasource": { "type": "tempo", "uid": "${env}-tempo" }, "query": "{resource.service.name = \"email-service\"}", "queryType": "traceql", "limit": 20, "refId": "A", "tableType": "traces" }]
     },
     {
       "type": "row",
@@ -207,16 +223,16 @@
       "id": 31,
       "title": "CPU Flame Graph — email-service",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 55 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
-      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"email-service\"}", "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds", "queryType": "profile", "refId": "A" }]
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
+      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"email-service\"}", "profileTypeId": "process_cpu:cpu:nanoseconds:cpu:nanoseconds", "queryType": "profile", "refId": "A" }]
     },
     {
       "type": "flamegraph",
       "id": 32,
       "title": "Heap Allocation Flame Graph — email-service",
       "gridPos": { "h": 12, "w": 24, "x": 0, "y": 67 },
-      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" },
-      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"email-service\"}", "profileTypeId": "inuse_space:inuse_space:bytes:space:bytes", "queryType": "profile", "refId": "A" }]
+      "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" },
+      "targets": [{ "datasource": { "type": "grafana-pyroscope-datasource", "uid": "${env}-pyroscope" }, "groupBy": [], "labelSelector": "{service_name=\"email-service\"}", "profileTypeId": "inuse_space:inuse_space:bytes:space:bytes", "queryType": "profile", "refId": "A" }]
     }
   ],
   "refresh": "10s",

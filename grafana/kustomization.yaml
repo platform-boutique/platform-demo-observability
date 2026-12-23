@@ -1,0 +1,19 @@
+# The dashboards for the Grafana on AWS: Argo CD (Application grafana-dashboards of platform-demo-helm) builds one ConfigMap from them.
+# A new dashboard needs a line here. docker compose does not use this file.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: grafana-dashboards
+    files:
+      - provisioning/dashboards/ad.json
+      - provisioning/dashboards/cart.json
+      - provisioning/dashboards/checkout.json
+      - provisioning/dashboards/currency.json
+      - provisioning/dashboards/email.json
+      - provisioning/dashboards/frontend.json
+      - provisioning/dashboards/payment.json
+      - provisioning/dashboards/product-catalog.json
+      - provisioning/dashboards/recommendation.json
+      - provisioning/dashboards/shipping.json

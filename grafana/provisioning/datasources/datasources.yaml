@@ -1,34 +1,45 @@
 apiVersion: 1
 
+# The uids are <env>-<backend>: the dashboards build them from their variable `env`. On AWS the chart grafana of platform-demo-helm
+# provides prod-*, stage-* and platform-*.
+
+# The uids were mimir, loki, ... before. Grafana does not start when a data source it already has changes its uid, so these are deleted
+# first; the list below adds them again.
+deleteDatasources:
+  - { name: Mimir, orgId: 1 }
+  - { name: Loki, orgId: 1 }
+  - { name: Tempo, orgId: 1 }
+  - { name: Pyroscope, orgId: 1 }
+
 datasources:
   - name: Mimir
     type: prometheus
-    uid: mimir
+    uid: local-mimir
     url: http://mimir:9009/prometheus
     isDefault: true
     editable: true
 
   - name: Loki
     type: loki
-    uid: loki
+    uid: local-loki
     url: http://loki:3100
     editable: true
 
   - name: Tempo
     type: tempo
-    uid: tempo
+    uid: local-tempo
     url: http://tempo:3200
     editable: true
     jsonData:
       tracesToLogsV2:
-        datasourceUid: loki
+        datasourceUid: local-loki
       lokiSearch:
-        datasourceUid: loki
+        datasourceUid: local-loki
       serviceMap:
-        datasourceUid: mimir
+        datasourceUid: local-mimir
 
   - name: Pyroscope
     type: grafana-pyroscope-datasource
-    uid: pyroscope
+    uid: local-pyroscope
     url: http://pyroscope:4040
     editable: true

@@ -15,10 +15,10 @@ groups:
         data:
           - refId: A
             relativeTimeRange: { from: 3600, to: 0 }
-            datasourceUid: mimir
+            datasourceUid: local-mimir
             model:
               refId: A
-              datasource: { type: prometheus, uid: mimir }
+              datasource: { type: prometheus, uid: local-mimir }
               expr: sum(increase(checkout_unclear_charges_total{result="unresolved"}[1h]))
               instant: true
               intervalMs: 1000
